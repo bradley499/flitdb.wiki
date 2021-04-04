@@ -1,0 +1,1 @@
+Take a look at the API syntax used to handle and manage a database connection through FlitDB. A thorough explanation of each function, and their return values, are all documented and can be viewed in the the wiki, or in the markdown [FlitDB syntax manual](https://github.com/bradley499/flitdb/blob/main/SYNTAX.md).
