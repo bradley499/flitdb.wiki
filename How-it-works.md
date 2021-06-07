@@ -3,7 +3,7 @@ FlitDB stores data in a representation similar to rows and columns; this allows 
 
 ## Techniques used
 ### Value decrements
-In order to provide FlitDB with as many partitions and segments as possible (which by default is: 10000 x 1000); the values used to distinguish numeric residences are actually decremented by 1; this allows for storing up to 1 value more than what will fit into the limitations that are present due to the sizing of a standard C `short`.
+In order to provide FlitDB with as many partitions and segments as possible (which by default is: 65535 x 65535); the values used to distinguish numeric residences are actually decremented by 1; this allows for storing up to 1 value more than what will fit into the limitations that are present due to the sizing of a standard C `short`.
 ## FlitDB
 ### Partitions
 A partition is the initial declaration of the grouping of segments. A holds the following data:
@@ -21,18 +21,18 @@ A segment is each value block of data which is stored within the database that c
 #### Position
 This is the position within the partition that the segment is at.
 
-#### Length
-This is the length of the data that is stored in the database.
-
 #### Type
 This is the data type which is stored in the database. This is stored within just one single byte; and is except from [value decrementing](#Value-decrements). The types are represented with a single numeric character; which are as follows:
 |Identifier|Type|
 |-|-|
 |1|Integer|
-|2|Double|
-|3|Float|
-|4|String|
-|5|Boolean|
+|2|Float|
+|3|String|
+|4|Boolean - `true`|
+|5|Boolean - `false`|
+
+#### Length
+This is the length of the data that is stored in the database. This is only stored if the [type](#Type) of the data being stored, is of string type (`char *`).
 
 ***
 
