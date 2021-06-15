@@ -3,7 +3,7 @@ FlitDB stores data in a representation similar to rows and columns; this allows 
 
 ## Techniques used
 ### Value decrements
-In order to provide FlitDB with as many partitions and segments as possible (which by default is: 65535 x 65535); the values used to distinguish numeric residences are actually decremented by 1; this allows for storing up to 1 value more than what will fit into the limitations that are present due to the sizing of a standard C `short`.
+In order to provide FlitDB with as many partitions and segments as possible (which by default is: 65536 x 65535); the values used to distinguish numeric residences are actually decremented by 1; this allows for storing up to 1 value more than what will fit into the limitations that are present due to the sizing of a standard C `short`.
 ## FlitDB
 ### Partitions
 A partition is the initial declaration of the grouping of segments. A holds the following data:
